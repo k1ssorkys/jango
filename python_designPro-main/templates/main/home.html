@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <h1>Добро пожаловать в Design.pro</h1>
+    <p style="font-size: 1.2rem; color: #475569;">Студия дизайна интерьеров</p>
+</div>
+
+<div class="grid">
+    <div class="feature-card">
+        <h3>🏠 Создайте заявку</h3>
+        <p>Загрузите план помещения и получите профессиональный дизайн</p>
+    </div>
+    <div class="feature-card">
+        <h3>📊 Отслеживайте статус</h3>
+        <p>Следите за выполнением вашей заявки в реальном времени</p>
+    </div>
+    <div class="feature-card">
+        <h3>⭐ Готовые работы</h3>
+        <p>Вдохновляйтесь реализованными проектами нашей студии</p>
+    </div>
+</div>
+
+<!-- Блок Активные проекты -->
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Активные проекты</h2>
+        <span class="badge">В работе: {{ in_progress_count }}</span>
+    </div>
+
+    <div class="grid" style="margin-top: 1.5rem;">
+        {% for app in in_progress_applications %}
+        <div class="feature-card">
+            {% if app.image %}
+                <img src="{{ app.image.url }}" alt="{{ app.title }}">
+            {% else %}
+                <div style="width: 100%; height: 200px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #94a3b8;">Нет изображения</div>
+            {% endif %}
+            <h4>{{ app.title }}</h4>
+            <p style="color: #475569;"><strong>Категория:</strong> {{ app.category.name }}</p>
+            <p style="color: #64748b;">Создана: {{ app.created_at|date:"d.m.Y" }}</p>
+            {% if app.design_image %}
+                <p style="margin-top: 1rem;"><strong>Проект:</strong></p>
+                <img src="{{ app.design_image.url }}" alt="Дизайн {{ app.title }}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+            {% endif %}
+        </div>
+        {% empty %}
+        <p>Нет активных проектов</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Блок Выполненные работы -->
+{% if completed_applications %}
+<div class="card">
+    <h2>Последние выполненные работы</h2>
+    <div class="grid">
+        {% for app in completed_applications %}
+        <div class="feature-card">
+            {% if app.image %}
+                <img src="{{ app.image.url }}" alt="{{ app.title }}">
+            {% else %}
+                <div style="width: 100%; height: 200px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #94a3b8;">Нет изображения</div>
+            {% endif %}
+            <h4>{{ app.title }}</h4>
+            <p style="color: #475569;"><strong>Категория:</strong> {{ app.category.name }}</p>
+            <p style="color: #64748b;">{{ app.created_at|date:"d.m.Y" }}</p>
+            {% if app.design_image %}
+                <p style="margin-top: 1rem;"><strong>Результат:</strong></p>
+                <img src="{{ app.design_image.url }}" alt="Дизайн {{ app.title }}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div style="text-align: center; margin-top: 3rem;">
+    {% if user.is_authenticated %}
+        <a href="{% url 'create_application' %}" class="btn btn-primary">➕ Создать новую заявку</a>
+    {% else %}
+        <a href="{% url 'register' %}" class="btn btn-primary">🚀 Начать работу</a>
+    {% endif %}
+</div>
+{% endblock %}
